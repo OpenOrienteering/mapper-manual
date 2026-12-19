@@ -8,7 +8,7 @@ authors:
 keywords: Toolbars
 parent: Reference
 nav_order: 0.2
-last_modified_date: 13 June 2025
+last_modified_date: 19 December 2026
 to-do:
   - Split this page and update ALL context help in Mapper.
   - Update context help for zoom-in and -out in Mapper.
@@ -48,10 +48,10 @@ Ctrl+P
 
 Click to open the print dialog.
 
-#### ![ ](../mapper-images/cut.png)  ![ ](../mapper-images/copy.png) ![ ](../mapper-images/paste.png) Cut / Copy / Paste objects {#cut_copy_paste}
+#### ![ ](../mapper-images/cut.png)  ![ ](../mapper-images/copy.png) ![ ](../mapper-images/paste.png) ![ ](../mapper-images/paste-at-location.png) Cut / Copy / Paste objects {#cut_copy_paste}
 Ctrl+X / Ctrl+C / Ctrl+V
 
-Click to cut / copy the currently selected objects to the clipboard, or to paste the clipboard contents into the map (at the center of the view).
+Click to cut/copy the currently selected objects to the clipboard, or to paste the clipboard contents into the map (at the center of the view/at their original location).
 
 #### ![ ](../mapper-images/undo.png) ![ ](../mapper-images/redo.png) Undo / Redo {#undo_redo}
 Ctrl+Z / Ctrl+Y
