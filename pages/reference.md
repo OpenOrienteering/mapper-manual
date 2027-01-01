@@ -1,7 +1,7 @@
 ---
 title: Reference
 keywords: Reference
-last_modified_date: 06. July 2026
+last_modified_date: 01. January 2027
 nav_order: 0.61
 has_children: true
 ---
@@ -14,9 +14,8 @@ has_children: true
 [Settings](settings.md){: .subpage}
 Adjusting the program to your preferences.
 
-[Command line interface](cli.md){: .subpage}
-Providing rules for assigning symbols.
-
 [CRT files](crt_files.md){: .subpage}
 Providing rules for assigning symbols.
 
+[Command line interface](cli.md){: .subpage}
+Perform selected operations with graphical user interface.
