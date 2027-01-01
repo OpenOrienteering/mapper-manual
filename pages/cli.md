@@ -66,7 +66,7 @@ Options:
 | `--output-format <id>`     | Output format ID (e.g. `pdf`, `png`, `jpg`). | When not specified, the format is derived from the file extension. |
 | `--full-map`               | Export the full map extent instead of the saved print area. | |
 | `--dpi <dpi>`              | Output resolution in DPI.    | default: 300 |
-| `--transparent-background` | Output resolution in DPI.    |              |
+| `--transparent-background` | Use transparent background instead of white. |              |
 
 Examples:
 
