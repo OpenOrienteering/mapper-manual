@@ -30,7 +30,7 @@ Key options to be used as the first argument are the following:
 
 | Option              | Description                                  |
 |---------------------|----------------------------------------------|
-| `-h`, `--help`      | Displays help on commandline options.        |
+| `-h`, `--help`      | Displays help on command line options.       |
 | `--help-all`        | Displays help including Qt specific options. |
 | `--cli <command>`   | Invokes the given CLI command.               |
 
@@ -89,7 +89,7 @@ Options:
 | `-h`, `--help`             | Show help for this command.  |              |
 | `-i`, `--input <path>`     | Input map file.              | *required*   |
 | `-o`, `--output <path>`    | Output file path.            | *required*   |
-| `--output-format <id>`     | Output format ID (e.g. `XML`, `OCD`, `OCD12`). | When not specified, the format is derived from the file extension. |
+| `--output-format <id>`     | Output format ID (e.g. `XML`, `OCD`, `OCD9`). | When not specified, the format is derived from the file extension. |
 | `-q`, `--quiet`            | Do not print warnings (unless failing). |   |
 
 Examples:
@@ -109,7 +109,7 @@ Mapper --cli convert -i map.omap -o map.gpx
 ### `list-file-formats`
 
 Display the file formats which can be chosen for other commands.
-This list may vary dependending on the configuration of libraries
+This list may vary subject to the configuration of libraries
 (Qt, GDAL) provided with Mapper or by the operating system.
 This command has no options.
 
