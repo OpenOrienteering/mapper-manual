@@ -19,7 +19,7 @@ aka stderr.
 
 Note that on Windows, graphical applications like Mapper cannot send text
 to the console or standard streams. Valid CLI actions can be performed,
-but there will be now warnings, error messages, or information texts
+but there will be no warnings, error messages, or information texts
 on the console.
 
 
