@@ -12,19 +12,18 @@ jobs:
 
     # https://facelessuser.github.io/pyspelling/#usage-in-ci
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up Python 3.12
-      uses: actions/setup-python@v5
+    - uses: actions/checkout@v6
       with:
-        python-version: 3.12
-    - name: Install pyspelling
+        persist-credentials: false
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: 3.15
+    - name: Install hunspell and pyspelling
       run: |
+        sudo sh -c "apt-get update; apt-get install hunspell hunspell-en-us" &
         python -m pip install --upgrade pip setuptools
         python -m pip install pyspelling
-        # Install any additional libraries required: additional plugins, documentation building libraries, etc.
-    - name: Install hunspell
-      run: |
-        sudo apt-get install hunspell hunspell-en-us
     - name: Spell check
       run: |
         python -m pyspelling --spellchecker hunspell
