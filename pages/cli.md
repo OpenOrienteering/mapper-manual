@@ -117,6 +117,5 @@ This command has no options.
 Examples:
 
 ```bash
-# Convert between native formats
 Mapper --cli list-file-formats
 ```
