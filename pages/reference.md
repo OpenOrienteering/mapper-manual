@@ -18,4 +18,4 @@ Adjusting the program to your preferences.
 Providing rules for assigning symbols.
 
 [Command line interface](cli.md){: .subpage}
-Perform selected operations with graphical user interface.
+Perform selected operations without graphical user interface.
