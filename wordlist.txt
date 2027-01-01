@@ -14,10 +14,13 @@ armeabi
 bing
 bmp
 boolean
+Behrens
 Bézier
 capacitive
 checkbox
 checkboxes
+cli
+CLI
 CMYK
 CoVe
 CPUs
@@ -110,6 +113,7 @@ northings
 OCAD
 ocd
 OCD
+OCD9
 OGR
 omap
 OOMapper
@@ -125,6 +129,7 @@ Pechacek
 Pecháček
 pgw
 pixelated
+pdf
 png
 PNG
 pre
@@ -145,6 +150,7 @@ Schöps
 SHP
 Simons
 SRID
+stderr
 subqueries
 TOC
 txt
@@ -160,6 +166,7 @@ Vectorization
 vectorizer
 Vectorizer
 Vectorizing
+WEBP
 WGS
 WGS84
 wld
