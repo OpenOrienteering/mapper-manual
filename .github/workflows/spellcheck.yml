@@ -1,4 +1,4 @@
-name: CI
+name: spellcheck
 
 on:
   push:
@@ -24,6 +24,7 @@ jobs:
         sudo sh -c "apt-get update; apt-get install hunspell hunspell-en-us" &
         python -m pip install --upgrade pip setuptools
         python -m pip install pyspelling
+        wait
     - name: Spell check
       run: |
         python -m pyspelling --spellchecker hunspell
