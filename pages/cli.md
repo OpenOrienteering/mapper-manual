@@ -2,60 +2,71 @@
 title: Command line interface
 authors:
   - Michael Behrens
-last_modified_date: 06 July 2026
+  - Kai Pastor
+last_modified_date: 01 January 2027
 parent: Reference
 nav_order: 0.5
 ---
 
 ## Introduction
 
-The command line interface (CLI) brings functions from inside of Open Orienteering Mapper into the command line.
-This is usually used to programmatically execute actions of the software, e.g. in scripts or continuous integration workflows.
+The command line interface (CLI) offers selected OpenOrienteering Mapper
+functions at the command line. This can be used in automated workflows.
+The CLI is included in the main Mapper binary.
+
+Error messages and warnings are printed to the standard error stream
+aka stderr.
+
+Note that on Windows, graphical applications like Mapper cannot send text
+to the console or standard streams. Valid CLI actions can be performed,
+but there will be now warnings, error messages, or information texts
+on the console.
+
 
 ## Usage
 
-The CLI is embedded in the main Mapper binary and can be invoked by placing a `--cli` behind the main command.
+CLI operations are invoked by passing options to the Mapper binary.
+Key options to be used as the first argument are the following:
 
-```bash
-Mapper --cli <subcommand> [options]
-```
+| Option              | Description                                  |
+|---------------------|----------------------------------------------|
+| `-h`, `--help`      | Displays help on commandline options.        |
+| `--help-all`        | Displays help including Qt specific options. |
+| `--cli <command>`   | Invokes the given CLI command.               |
 
-Qt options (such as `-platform offscreen`) may be placed before `--cli`:
-
-```bash
-Mapper -platform offscreen --cli export -i map.omap -o map.pdf
-```
 
 ## Commands
 
-| Subcommand | Description |
-|------------|-------------|
-| `help`     | Show this help and a list of available subcommands |
-| `export`   | Export the map to printable and image formats |
-| `convert`  | Convert between orienteering map formats |
+The following CLI commands are supported for the `--cli` option:
 
-### help
+| Command             | Description                                  |
+|---------------------|----------------------------------------------|
+| `export`            | Export the map to PDF and image formats.     |
+| `save-as`           | Save to map or geospatial vector format.     |
+| `list-file-formats` | List all available file formats.             |
 
-Displays a list of available subcommands and usage information.
+Commands may have additional options which can be also displayed:
 
 ```bash
-Mapper --cli help
+Mapper --cli export -h
 ```
 
-### export
+
+### `export`
 
 Exports a map to PDF or image formats (PNG, JPEG, TIFF, BMP, WEBP, …).
 
 Options:
 
-| Option | Description | Comment |
-|--------|-------------|-------|
-| `-i`, `--input <path>` | Input map file. | *required* |
-| `-o`, `--output <path>` | Output file path. | *required* |
-| `--output-format <id>` | Output format ID (e.g. `pdf`, `png`, `jpg`). | When not specified, the format is derived from the file extension. |
-| `--full-map` | Export the full map extent instead of the saved print area. | |
-| `--dpi <dpi>` | Output resolution in DPI. | default: 300 |
-| `-h`, `--help` | Show help for export command. | |
+| Option                     | Description                  | Comment      |
+|----------------------------|------------------------------|--------------|
+| `-h`, `--help`             | Show help for this command.  |              |
+| `-i`, `--input <path>`     | Input map file.              | *required*   |
+| `-o`, `--output <path>`    | Output file path.            | *required*   |
+| `--output-format <id>`     | Output format ID (e.g. `pdf`, `png`, `jpg`). | When not specified, the format is derived from the file extension. |
+| `--full-map`               | Export the full map extent instead of the saved print area. | |
+| `--dpi <dpi>`              | Output resolution in DPI.    | default: 300 |
+| `--transparent-background` | Output resolution in DPI.    |              |
 
 Examples:
 
@@ -65,41 +76,47 @@ Mapper --cli export -i map.omap -o map.pdf
 
 # Export full map extend to PNG at 600 DPI
 Mapper --cli export -i map.omap -o map.png --dpi 600 --full-map
-
-# Override format using output-format, will produce a png with a .pdf extension
-Mapper --cli export -i map.omap -o map.pdf --output-format png
 ```
 
-### convert
+### `save-as`
 
-Converts between orienteering map formats (e.g. OMAP, XMAP, OCD) and to GIS formats.
+Save a map to another map format (e.g. OMAP, XMAP, OCD) or geospatial vector format.
 
 Options:
 
-| Option | Description | Comment|
-|--------|-------------|-------|
-| `-i`, `--input <path>` | Input map file. | *required* |
-| `-o`, `--output <path>` | Output file path. | *required* |
-| `--output-format <id>` | Output format ID (e.g. `XML`, `OCD`, `OCD12`).  | When not specified, the format is derived from the file extension. |
-| `-h`, `--help` | Show help for convert command. | |
+| Option                     | Description                  | Comment      |
+|----------------------------|------------------------------|--------------|
+| `-h`, `--help`             | Show help for this command.  |              |
+| `-i`, `--input <path>`     | Input map file.              | *required*   |
+| `-o`, `--output <path>`    | Output file path.            | *required*   |
+| `--output-format <id>`     | Output format ID (e.g. `XML`, `OCD`, `OCD12`). | When not specified, the format is derived from the file extension. |
+| `-q`, `--quiet`            | Do not print warnings (unless failing). |   |
 
 Examples:
 
 ```bash
 # Convert between native formats
-Mapper --cli convert -i map.omap -o map.xmap
-Mapper --cli convert -i map.xmap -o map.omap
+Mapper --cli save-as -i map.omap -o map.xmap
 
-# Convert to OCD format
-Mapper --cli convert -i map.omap -o map.ocd
-Mapper --cli convert -i map.omap -o map.ocd --output-format OCD9
+# Convert to specific OCD format
+Mapper --cli save-as -i map.omap -o map.ocd --output-format OCD9
 
-# Explicit format selection
+# Implicit geospatial vector format selection by extension
 Mapper --cli convert -i map.omap -o map.gpx
 ```
 
 
-## Notes
+### `list-file-formats`
 
-- Any Qt options need to be passed before the `--cli` flag.
-- Error messages are printed to stderr.
+Display the file formats which can be chosen for other commands.
+This list may vary dependending on the configuration of libraries
+(Qt, GDAL) provided with Mapper or by the operating system.
+This command has no options.
+
+
+Examples:
+
+```bash
+# Convert between native formats
+Mapper --cli list-file-formats
+```
