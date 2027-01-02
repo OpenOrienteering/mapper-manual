@@ -118,6 +118,20 @@ To move the selected objects as a whole, click and drag the dashed box which enc
  - Holding **Shift** makes the cursor snap to other existing objects.
 
 
+##### Gaps in lines {#path_gaps}
+
+Parts of a line can be hidden without splitting the object. The line remains a single object with a single shape, but it is not drawn in the gaps. This is useful, for example, where a path joins a road, or where a part of the boundary line of an area shall not be shown. Such gaps correspond to the virtual gaps of OCAD, and they are preserved when importing and exporting OCD files.
+
+Gaps always extend from one node of the line to the next one. So first add nodes where a gap shall start and end. Then:
+
+ - To **hide a segment**, hold the space bar down while clicking on the segment between two nodes. To **show it again**, do the same once more.
+ - To hide only **one border line** of a line with borders, such as a road with side lines, hold the space bar and Shift while clicking. The border on the side of the mouse cursor is hidden, or shown again. If the line has no border on this side, it is hidden as a whole. This also applies to symbols where a dashed line with borders is combined with another line, such as a motorway under construction: there the borders belong to the dashes and cannot be hidden separately. On a segment which is hidden as a whole, this shows the line and the border on the side of the cursor again.
+
+While an object is selected, its gaps are indicated by a dashed line where the line is hidden as a whole, and by a dotted line where only a border is hidden. The fill of an area is never affected by gaps, and objects without a line, such as areas without a boundary line, cannot have gaps. Dash patterns start anew after a gap, and also where only a border line is hidden or shown again.
+
+Gaps can be changed in the same way with the [line editing tool](#tool_edit_line).
+
+
 #### ![ ](../mapper-images/tool-edit-line.png) Edit lines {#tool_edit_line}
 L
 
